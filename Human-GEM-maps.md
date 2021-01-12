@@ -1,6 +1,18 @@
 Human-GEM maps (available [here](https://github.com/SysBioChalmers/Human-maps)) have been created with [Omix Vizualisation](http://www.omix-visualization.com/) and a OMIX [plug-in](https://github.com/SysBioChalmers/OMIX_plugin) developed at [Sysbio](https://github.com/SysBioChalmers).
 
-Maps were original drawn for HMR 2.0 metabolic Model, and the first draft of the maps was suppose to contain all the metabolic reactions of the model (8181). A series of compromises have been made to update HMR 2.0 maps for Human1 (13774 reactions) to make maps during the time remaining and make them possible to render on MetabolicAtlas. Here are the list of changes decided for the first release of metabolicAtlas:
+### Back story
+
+Maps were original aimed for HMR 2.0 metabolic Model (HMR 2.0) and were imported into OMIX from SBML files (location unknown). Maps imported this way do not contain any layout, therefore nodes have been manually positioned to construct and draw the metabolic network until 2017-09. At that time 13 compartment maps (including extracellular and boundary maps) were planned, but only 3-4 maps were mostly done. Others had the nodes and the connectivity but not the layout.
+
+During the following months the work on the maps was on pause, and some decisions were slightly reconsidered: It was decided to draw only 11 compartment maps and to not draw all reactions of the metabolic model. The list of compromises are detailed in the sections below.
+
+Since 2018-03 a plug-in for OMIX has been continuously developed and improved to speed up the construction of the maps and to make sure the maps and the model are synchronized (using `validation files`). The plug-in has been then extended to export the maps into SVG format and later `.net` format, a CSV custom format easy to read/modify/write and to be re-imported into OMIX. At that time HMR 2.0 was outdated and have been replaced by Human-GEM, that included most of the HMR 2.0 reactions.
+
+With the help of [utility scripts](https://github.com/SysBioChalmers/HMA_Sandbox/tree/master/Pierre/JavaMapTools) developed in parallel with the OMIX plug-in (they were initial integrated in the plug-in code), HMR 2.0 compartments maps have been modified programmatically and re-imported into `.net` file to include the human1 changes. Then many people have worked to finalize the compartments maps. Those maps were also exported into SVG, and are today displayed on the [Metabolic Atlas](www.metabolicatlas.org) online platform.
+
+Around summer-autumn 2018 a partnership between Metabolic Atlas and [The Human Protein Atlas](https://www.proteinatlas.org/) was achieved, and it was planned to draw subsystem maps in addition to compartment maps for the HPA website. Using the utility scripts, the subsystems maps (`.net`) have been generated from the `.net` of the compartments maps and were re-imported, beautified and save into `.omx` files.
+
+Here are the list of changes decided for the first release on Metabolic Atlas:
 
 `Computed with Human version 1.0.0 unless specified otherwise`
 
@@ -248,6 +260,8 @@ No maps for the following subsystem:
 | Glutamate metabolism | |
 | R group synthesis
 
+It was initially planned to have the transport reactions visible on the subsystems maps. But even by reducing the transport reactions to the strict minimum, the layouts on the maps were difficult to draw so it was decided to drop them out for now.
+
 ## UPDATES
 
 to come
@@ -266,7 +280,7 @@ Example:
 | 12HARACHDte |	**m00324**c + m01371c + m02040c => **m00324**s + m01285c + m02039c + m02751c |
 
 
-The model contains 4247 reactions annotated in the subsystem 'Transport reactions'. If we now consider the second definition, among the 4247 reactions, 48 are not transport reactions.
+The model contains 4247 reactions annotated in the subsystem 'Transport reactions'. If we consider the second definition, among the 4247 reactions, 48 are not transport reactions.
 
 Transport reactions according definition 2:
 
