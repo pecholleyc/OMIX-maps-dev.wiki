@@ -1,18 +1,18 @@
 # Re-sync metabolic maps
 
 Models are evolving therefore existing metabolic maps need to be updated. To get an overview
-of the changes to performed on the maps use the [MapChecker Java script](https://github.com/SysBioChalmers/HMA_Sandbox/blob/master/Pierre/JavaMapTools/MapChecker.java). The modifications listed by the function are more accurate than the one that will be listed using the `validation file` because 1) the script can load a file of *join reactions* and ignore them in the final listing, 2) the script includes a function that try to ignore the differences in metabolite names due to multi-line characters. Both features allow to remove unnecessary reported errors that may appear in OMIX when using a `validation file`.
+of the changes to performed on the maps use the [MapChecker Java script](https://github.com/SysBioChalmers/HMA_Sandbox/blob/master/Pierre/JavaMapTools/MapChecker.java). The modifications listed by the function are more accurate than the one that will be listed using the `validation file` because 1) the script can load a file of *join reactions* and ignore them in the final listing, 2) the script includes a function that try to ignore the differences in metabolite names due to multi-line characters. Both features allow to remove unnecessary reported errors that may appear in Omix when using a `validation file`.
 
 The following guide assume the map to update is already well constructed and clean and running the `validate` function (with the old version of the `validation file`) should not return errors such as the one reporting missing metabolites/reactants/products/enzymes/reactions errors.
-If not maybe start [here])().
+If not maybe start [here](https://github.com/pecholleyc/OMIX-maps-dev/wiki/Maps-construction).
 
 # Steps to re-sync a map
 
 1 - Load the map to update (the `.omx` file)
 
-While the .net and `.omx` file should contain the same information regarding the network (nodes and their connectivity) the `.net` file is loaded with some flaws (color of some labels, police font, no file in the [data manager](https://github.com/SysBioChalmers/OMIX_plugin/wiki/Data-manager)). So prefer the use of the `.omx` if not available use the `.net`.
+While the .net and `.omx` file should contain the same information regarding the network (nodes and their connectivity) the `.net` file is loaded with some flaws (color of some labels, police font, no file in the [Data Manager](https://github.com/SysBioChalmers/OMIX_plugin/wiki/Data-manager)). So prefer the use of the `.omx` if not available use the `.net`.
 
-2 - Load the corresponding [validation file](#validation-files) of the chosen the map using the data manager.
+2 - Load the corresponding [validation file](#validation-files) of the chosen the map using the [Data Manager](https://github.com/SysBioChalmers/OMIX_plugin/wiki/Data-manager)
 
 If you open a map to re-sync for the first time make sure the correct `validation file` is loaded (must corresponds to the version of the model you are syncing the map on). Indeed, a `validation file` may be pre-loaded in the [Data Manager](https://github.com/SysBioChalmers/OMIX_plugin/wiki/Data-manager) when opening an `.omx` file but it might be linked to an incorrect/old version.
 
